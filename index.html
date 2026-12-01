@@ -3,409 +3,256 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>Vânzări Clienți</title>
+<title>Status Clienți</title>
 <style>
-:root{--bg:#eef3fa;--card:rgba(255,255,255,.82);--line:rgba(15,23,42,.08);--text:#0f172a;--mut:#64748b;--blue:#007aff;--soft:rgba(0,122,255,.12);--green:#16a34a;--red:#dc2626;--amber:#d97706}
+:root{--bg:#f2f5fa;--card:#fff;--line:rgba(15,23,42,.08);--text:#0f172a;--mut:#64748b;--blue:#007aff;--green:#16a34a;--red:#dc2626;--amber:#d97706}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--text);min-height:100vh;
-background:radial-gradient(600px 350px at 10% 0,rgba(56,189,248,.22),transparent 60%),radial-gradient(600px 350px at 90% 5%,rgba(99,102,241,.16),transparent 60%),var(--bg);
-padding:calc(10px + env(safe-area-inset-top)) 12px calc(90px + env(safe-area-inset-bottom))}
-.app{max-width:560px;margin:0 auto}
-.head{display:flex;justify-content:space-between;align-items:center;padding:4px 4px 10px}
-.title{font-size:1.25rem;font-weight:800;letter-spacing:-.02em}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;color:var(--text);background:var(--bg);min-height:100vh;padding:calc(10px + env(safe-area-inset-top)) 12px calc(30px + env(safe-area-inset-bottom))}
+.app{max-width:600px;margin:0 auto}
+.head{display:flex;justify-content:space-between;align-items:center;padding:4px 2px 12px}
+.title{font-size:1.3rem;font-weight:800;letter-spacing:-.02em}
 .status{font-size:.74rem;color:var(--mut);margin-top:2px}
-.ico{border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;padding:8px 14px;border-radius:999px;cursor:pointer}
-.filters{position:sticky;top:0;z-index:20;margin:0 -12px 12px;padding:8px 12px 8px;background:rgba(238,243,250,.86);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-.fr{display:flex;gap:8px;margin-bottom:8px}
-.fb{flex:1;min-width:0;text-align:left;border:1px solid var(--line);background:#fff;border-radius:14px;padding:8px 12px;font-size:.84rem;cursor:pointer}
-.fb small{display:block;font-size:.68rem;color:var(--mut);font-weight:600}
-.fb b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
-.fb.on{border-color:var(--blue);background:var(--soft)}
-.fb.x{flex:0 0 auto;color:var(--red);font-weight:700;text-align:center;align-self:stretch;display:flex;align-items:center}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
-.chips::-webkit-scrollbar{display:none}
-.chip{flex:0 0 auto;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 13px;font-size:.8rem;font-weight:600;cursor:pointer;color:var(--text)}
-.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.range{font-size:.74rem;color:var(--mut);margin-top:6px;padding-left:2px}
-.card{background:var(--card);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.95);box-shadow:0 12px 30px -12px rgba(15,23,42,.1);border-radius:22px;padding:14px;margin-bottom:12px}
-.h{font-size:.92rem;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.h span{font-size:.74rem;font-weight:600;color:var(--mut)}
-.hero{padding:18px 16px}
-.hero .big{font-size:2.5rem;font-weight:800;letter-spacing:-.03em;line-height:1}
-.hero .big small{font-size:1.1rem;font-weight:700;color:var(--mut);margin-left:4px}
-.hero .lb{font-size:.78rem;color:var(--mut);font-weight:600;margin-bottom:8px}
-.delta{display:inline-block;margin-top:10px;font-size:.78rem;font-weight:700;padding:4px 10px;border-radius:999px}
-.up{background:rgba(22,163,74,.12);color:var(--green)}.down{background:rgba(220,38,38,.1);color:var(--red)}.flat{background:rgba(100,116,139,.12);color:var(--mut)}
-.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.kpi{background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:16px;padding:11px 12px}
-.kpi .lb{font-size:.72rem;color:var(--mut);font-weight:600}
-.kpi .v{font-size:1.15rem;font-weight:800;margin-top:3px}
-.row{padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
-.row:last-child{border-bottom:none}
-.rt{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.rn{font-weight:700;font-size:.9rem}
-.rs{font-size:.74rem;color:var(--mut);margin-top:2px}
-.rv{font-weight:800;color:var(--blue);font-size:.9rem;white-space:nowrap}
-.bar{height:5px;border-radius:9px;background:rgba(15,23,42,.06);margin-top:7px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--blue);border-radius:9px}
-.warn .bar i{background:var(--amber)}.warn .rv{color:var(--amber)}
+.ico{border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.8rem;padding:9px 14px;border-radius:999px;cursor:pointer}
 .tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-select,input[type=search],input[type=date]{font:inherit;font-size:.88rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);outline:none;min-width:0}
-input[type=search]{width:100%}
-.seg{display:flex;background:rgba(15,23,42,.06);border-radius:12px;padding:3px;gap:2px;flex:1}
-.seg button{flex:1;border:none;background:transparent;font-size:.8rem;font-weight:700;padding:8px 4px;border-radius:9px;color:var(--mut);cursor:pointer}
-.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.1)}
-.cal-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.cal-h b{font-size:1rem}
-.cal-h button{border:1px solid var(--line);background:#fff;width:36px;height:36px;border-radius:11px;font-size:1rem;font-weight:700;margin-left:6px;cursor:pointer}
-.g7{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
-.wd{font-size:.7rem;font-weight:700;color:var(--mut);padding-bottom:3px}
-.day{min-height:50px;border-radius:12px;background:rgba(255,255,255,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid transparent}
-.day.e{background:none;cursor:default}
-.day.t{border-color:var(--blue)}
-.day.s{outline:2px solid var(--text)}
-.dn{font-size:.82rem;font-weight:700}
-.dk{font-size:.64rem;font-weight:800;color:var(--blue)}
-.dgrp{font-size:.78rem;font-weight:800;color:var(--mut);margin:12px 0 4px;display:flex;justify-content:space-between}
-.li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.86rem}
-.li:last-child{border-bottom:none}
-.pill{background:var(--soft);color:var(--blue);font-weight:800;font-size:.84rem;padding:5px 10px;border-radius:10px;white-space:nowrap;height:fit-content}
-.empty{text-align:center;color:var(--mut);font-size:.85rem;padding:22px 8px}
-.btn{border:none;background:var(--blue);color:#fff;font-weight:700;font-size:.86rem;padding:11px 16px;border-radius:14px;cursor:pointer}
-.btn.g{background:rgba(15,23,42,.07);color:var(--text)}
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.86);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border-top:1px solid var(--line)}
-.tabbar div{display:flex;width:100%;max-width:560px}
-.tabbar button{flex:1;border:none;background:none;font-size:.68rem;font-weight:700;color:var(--mut);padding:4px 0;cursor:pointer}
-.tabbar button span{display:block;font-size:1.2rem;line-height:1.3}
-.tabbar button.on{color:var(--blue)}
-.bg{position:fixed;inset:0;background:rgba(15,23,42,.35);z-index:50;display:none}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:51;background:#fff;border-radius:24px 24px 0 0;max-height:82vh;display:none;flex-direction:column;padding:14px 14px calc(14px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
-.sheet.open,.bg.open{display:flex}
-.bg.open{display:block}
-.sh{font-weight:800;font-size:1rem;margin-bottom:10px;display:flex;justify-content:space-between}
-.opts{overflow-y:auto;margin:10px 0;flex:1}
-.opt{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);font-size:.92rem;cursor:pointer}
-.opt i{flex:0 0 22px;height:22px;border-radius:7px;border:2px solid #cbd5e1;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:.8rem;color:#fff}
-.opt.on i{background:var(--blue);border-color:var(--blue)}
-.sf{display:flex;gap:8px}.sf .btn{flex:1}
-.dates{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
-.dates label{font-size:.74rem;font-weight:700;color:var(--mut);display:block;margin-bottom:4px}
-.dates input{width:100%}
-svg text{font-family:inherit}
+.seg{display:flex;background:rgba(15,23,42,.07);border-radius:12px;padding:3px;gap:2px;flex:1;min-width:220px}
+.seg button{flex:1;border:none;background:transparent;font-size:.82rem;font-weight:700;padding:9px 4px;border-radius:9px;color:var(--mut);cursor:pointer}
+.seg button.on{background:#fff;color:var(--text);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+select,input[type=search]{font:inherit;font-size:.88rem;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--text);outline:none;min-width:0}
+input[type=search]{flex:1;min-width:140px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{border:2px solid transparent;background:var(--card);border-radius:18px;padding:13px 14px;text-align:left;cursor:pointer;box-shadow:0 6px 18px -10px rgba(15,23,42,.2);font:inherit;color:inherit}
+.tile.on{border-color:currentColor}
+.tile .n{font-size:2rem;font-weight:800;line-height:1}
+.tile .l{font-size:.86rem;font-weight:800;margin-top:6px}
+.tile .s{font-size:.72rem;color:var(--mut);margin-top:2px;font-weight:600}
+.c-in{color:var(--red)}.c-down{color:var(--amber)}.c-up{color:var(--green)}.c-ok{color:var(--blue)}
+.card{background:var(--card);border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 6px 18px -10px rgba(15,23,42,.18)}
+.h{font-size:.95rem;font-weight:800;margin-bottom:8px}
+.concl{list-style:none}
+.concl li{font-size:.88rem;line-height:1.45;padding:7px 0 7px 14px;border-bottom:1px solid var(--line);position:relative}
+.concl li:last-child{border-bottom:none}
+.concl li:before{content:"";position:absolute;left:0;top:14px;width:6px;height:6px;border-radius:50%;background:currentColor}
+.gh{display:flex;justify-content:space-between;align-items:baseline;margin:18px 4px 8px}
+.gh b{font-size:1.02rem}
+.gh span{font-size:.74rem;color:var(--mut);font-weight:600}
+.gd{font-size:.76rem;color:var(--mut);margin:-4px 4px 8px}
+.cl{background:var(--card);border-radius:16px;padding:12px 13px;margin-bottom:8px;box-shadow:0 4px 14px -10px rgba(15,23,42,.25);border-left:5px solid currentColor;cursor:pointer}
+.top{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.nm{font-weight:800;font-size:.95rem;color:var(--text)}
+.tag{display:inline-block;font-size:.66rem;font-weight:800;padding:2px 8px;border-radius:999px;background:rgba(15,23,42,.07);color:var(--mut);margin-left:6px;vertical-align:middle}
+.sub{font-size:.76rem;color:var(--mut);margin-top:4px;line-height:1.4}
+.why{font-size:.78rem;font-weight:700;margin-top:5px}
+.chg{font-weight:800;font-size:.9rem;white-space:nowrap;text-align:right}
+.chg small{display:block;font-size:.68rem;color:var(--mut);font-weight:600}
+.det{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);color:var(--text)}
+.det .li{display:flex;justify-content:space-between;gap:8px;font-size:.8rem;padding:4px 0}
+.det .li span:last-child{font-weight:700;white-space:nowrap}
+.det h4{font-size:.74rem;color:var(--mut);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
+.btn{border:none;background:rgba(0,122,255,.12);color:var(--blue);font-weight:700;font-size:.8rem;padding:9px 13px;border-radius:12px;cursor:pointer;margin-top:8px}
+.empty{text-align:center;color:var(--mut);font-size:.88rem;padding:26px 8px}
 </style>
 </head>
 <body>
 <div class="app">
   <div class="head">
-    <div><div class="title">Vânzări clienți</div><div class="status" id="status">Se încarcă...</div></div>
+    <div><div class="title">Status clienți</div><div class="status" id="status">Se încarcă...</div></div>
     <button class="ico" data-a="reload">↻ Actualizează</button>
   </div>
-  <div class="filters">
-    <div class="fr" id="fr"></div>
-    <div class="chips" id="chips"></div>
-    <div class="range" id="range"></div>
+  <div class="tools">
+    <div class="seg" id="segT"></div>
+    <select id="win" onchange="S.win=+this.value;render()">
+      <option value="14">Ultimele 14 zile</option>
+      <option value="30" selected>Ultimele 30 zile</option>
+      <option value="60">Ultimele 60 zile</option>
+    </select>
   </div>
+  <div class="tools"><input type="search" id="q" placeholder="Caută client..." oninput="S.q=this.value;render()"></div>
   <div id="view"></div>
 </div>
 
-<div class="tabbar"><div id="tabs"></div></div>
-<div class="bg" id="bg" data-a="closeSheet"></div>
-<div class="sheet" id="sheet"></div>
-
 <script>
-// Web App URL of the Google Apps Script
 const API_URL = "https://script.google.com/macros/s/AKfycbwLadGAuZNN9GOou-yFXxVQoHTNYs9u6dQkY8lLq8UMNvygxluivFgBKiYlAIGhoCvd/exec";
 
+/* ===== Reguli (poți schimba aici) ===== */
+const CFG = {
+  B: { late:3,  inact:10 },   // București: comandă zilnică -> întârziat după 3 zile, inactiv după 10
+  J: { late:10, inact:28 },   // Județ: 1-2 ori/săptămână -> întârziat după 10 zile, inactiv după 28
+  drop:.25, rise:.25,         // scădere / creștere de 25% = slăbit / întărit
+  minKg:20,                   // diferențe sub 20 kg se ignoră
+  bucRate:3                   // >= 3 zile cu comandă pe săptămână = București (automat)
+};
+const ST = {
+  in:  {t:"Inactiv",  d:"Nu mai comandă — de recontactat urgent"},
+  down:{t:"Slăbit",   d:"Comandă mai puțin sau mai rar decât înainte"},
+  up:  {t:"Întărit",  d:"Comandă mai mult sau client nou"},
+  ok:  {t:"Activ stabil", d:"Ritm normal, fără schimbări mari"}
+};
+const ORDER = ["in","down","up","ok"];
+
 const $ = id => document.getElementById(id);
-const S = { from:"", to:"", preset:"luna", clients:new Set(), products:new Set(), tab:"sumar",
-            cy:new Date().getFullYear(), cm:new Date().getMonth(), day:null,
-            sortC:"kg", inact:false, thr:30, q:"", lim:80, sheet:null, tmp:new Set(), sq:"" };
-let ALL = [];
+const S = { type:"all", win:30, st:null, q:"", open:new Set() };
+let CL = new Map(), TYPES = {};
+try{ TYPES = JSON.parse(localStorage.getItem("ayt_city")||"{}"); }catch(e){}
 
-const MONTHS = ["Ianuarie","Februarie","Martie","Aprilie","Mai","Iunie","Iulie","August","Septembrie","Octombrie","Noiembrie","Decembrie"];
-const PRESETS = [["azi","Azi"],["7z","7 zile"],["30z","30 zile"],["luna","Luna asta"],["lunap","Luna trecută"],["an","Anul acesta"],["tot","Tot"],["custom","Personalizat"]];
-const TABS = [["sumar","◔","Sumar"],["cal","▦","Calendar"],["cli","☺","Clienți"],["prod","◫","Produse"],["list","≡","Listă"]];
-
-/* ---------- utils ---------- */
 const pad = n => String(n).padStart(2,"0");
 const iso = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const parse = s => { const p = s.split("-"); return new Date(+p[0], +p[1]-1, +p[2]); };
-const addDays = (s,n) => { const d = parse(s); d.setDate(d.getDate()+n); return iso(d); };
+const parse = s => { const p=s.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); };
+const addDays = (s,n) => { const d=parse(s); d.setDate(d.getDate()+n); return iso(d); };
 const diffDays = (a,b) => Math.round((parse(b)-parse(a))/864e5);
-const ro = s => { const p = s.split("-"); return `${p[2]}.${p[1]}.${p[0]}`; };
-const roS = s => { const p = s.split("-"); return `${p[2]}.${p[1]}`; };
-const kgF = n => Number(n||0).toLocaleString("ro-RO",{maximumFractionDigits:1}) + " kg";
-const numF = n => Number(n||0).toLocaleString("ro-RO",{maximumFractionDigits:0});
+const ro = s => { const p=s.split("-"); return `${p[2]}.${p[1]}.${p[0]}`; };
+const kgF = n => Number(n||0).toLocaleString("ro-RO",{maximumFractionDigits:0})+" kg";
 const esc = s => String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
-const sum = a => a.reduce((s,r)=>s+r.kg,0);
-const today = () => iso(new Date());
+const ago = d => d===0?"azi":d===1?"ieri":`acum ${d} zile`;
 
-/* ---------- data ---------- */
 async function loadData(){
   $("status").textContent = "Se încarcă din Google Sheets...";
   try{
     const res = await fetch(API_URL,{redirect:"follow"});
     const json = await res.json();
-    ALL = (json.records||[]).map(r=>({
-      date:r.date, client:r.client||"", produs:r.produs||"",
-      kg:Number(r.cant_totala)||(Number(r.cant_avize||0)+Number(r.cant_facturi||0))
-    })).filter(r=>r.date && r.kg>0);
-    ALL.sort((a,b)=>b.date.localeCompare(a.date));
-    applyPreset(S.preset==="custom"?"luna":S.preset);
-    if(ALL.length && !ALL.some(inRange)){           // current period empty -> jump to latest month with data
-      const p = ALL[0].date.split("-");
-      S.from = `${p[0]}-${p[1]}-01`; S.to = iso(new Date(+p[0],+p[1],0)); S.preset="custom";
-    }
-    if(ALL.length){ const p = ALL[0].date.split("-"); S.cy=+p[0]; S.cm=+p[1]-1; }
-    $("status").textContent = `Actualizat · ${numF(ALL.length)} rânduri`;
+    CL = new Map();
+    (json.records||[]).forEach(r=>{
+      const kg = Number(r.cant_totala)||(Number(r.cant_avize||0)+Number(r.cant_facturi||0));
+      if(!r.date || !r.client || !(kg>0)) return;
+      if(!CL.has(r.client)) CL.set(r.client,[]);
+      CL.get(r.client).push({date:r.date, produs:r.produs||"", kg});
+    });
+    CL.forEach(a=>a.sort((x,y)=>y.date.localeCompare(x.date)));
+    $("status").textContent = `Actualizat · ${CL.size} clienți`;
     render();
   }catch(e){
     $("status").textContent = "Eroare la încărcare. Verifică conexiunea și apasă Actualizează.";
   }
 }
 
-function applyPreset(k){
-  const d = new Date(), t = iso(d), y = d.getFullYear(), m = d.getMonth();
-  S.preset = k;
-  if(k==="azi"){ S.from=S.to=t; }
-  else if(k==="7z"){ S.from=addDays(t,-6); S.to=t; }
-  else if(k==="30z"){ S.from=addDays(t,-29); S.to=t; }
-  else if(k==="luna"){ S.from=iso(new Date(y,m,1)); S.to=iso(new Date(y,m+1,0)); }
-  else if(k==="lunap"){ S.from=iso(new Date(y,m-1,1)); S.to=iso(new Date(y,m,0)); }
-  else if(k==="an"){ S.from=y+"-01-01"; S.to=y+"-12-31"; }
-  else if(k==="tot"){
-    const ds = ALL.map(r=>r.date);
-    S.from = ds.length ? ds.reduce((a,b)=>a<b?a:b) : t; S.to = ds.length ? ds.reduce((a,b)=>a>b?a:b) : t;
-  }
+function autoType(rows){
+  const last = rows[0].date, first = rows[rows.length-1].date, start = addDays(last,-59);
+  const ds = new Set(rows.filter(r=>r.date>=start).map(r=>r.date));
+  const span = Math.min(60,Math.max(14,diffDays(first,last)+1));
+  return ds.size/span*7 >= CFG.bucRate ? "B" : "J";
 }
 
-const inRange = r => r.date>=S.from && r.date<=S.to;
-const match = r => (!S.clients.size||S.clients.has(r.client)) && (!S.products.size||S.products.has(r.produs));
-const rowsNow = () => ALL.filter(r=>match(r)&&inRange(r));
-
-function group(rows,key){
-  const m = new Map();
-  rows.forEach(r=>{
-    let g = m.get(r[key]);
-    if(!g){ g={name:r[key],kg:0,days:new Set(),last:"",n:0,other:new Set()}; m.set(r[key],g); }
-    g.kg += r.kg; g.days.add(r.date); g.n++;
-    if(r.date>g.last) g.last=r.date;
-    g.other.add(key==="client"?r.produs:r.client);
+function analyze(){
+  const t = iso(new Date()), W = S.win;
+  const cs = addDays(t,-(W-1)), ps = addDays(t,-(2*W-1)), pe = addDays(t,-W);
+  const out = [];
+  CL.forEach((rows,name)=>{
+    const auto = autoType(rows), manual = TYPES[name];
+    const type = manual || auto;
+    const cfg = CFG[type];
+    let cur=0, prev=0; const dc=new Set(), dp=new Set();
+    rows.forEach(r=>{
+      if(r.date>=cs){ cur+=r.kg; dc.add(r.date); }
+      else if(r.date>=ps && r.date<=pe){ prev+=r.kg; dp.add(r.date); }
+    });
+    const last = rows[0].date, first = rows[rows.length-1].date, gap = diffDays(last,t);
+    const diff = cur-prev, pct = prev>0 ? diff/prev : (cur>0?1:0);
+    const big = Math.abs(diff) >= CFG.minKg;
+    let st="ok", why="";
+    if(gap >= cfg.inact){
+      st="in"; why = `Nicio comandă de ${gap} zile`;
+    }else if(first>=cs){
+      st="up"; why = "Client nou în această perioadă";
+    }else if(cur===0 || (pct<=-CFG.drop && big)){
+      st="down"; why = `Volum −${Math.round(Math.abs(pct)*100)}% față de perioada anterioară`;
+      if(gap>=cfg.late) why += ` · ${gap} zile fără comandă`;
+    }else if(gap >= cfg.late){
+      st="down"; why = `${gap} zile fără comandă (normal: ${type==="B"?"zilnic":"săptămânal"})`;
+    }else if(pct>=CFG.rise && big){
+      st="up"; why = `Volum +${Math.round(pct*100)}% față de perioada anterioară`;
+    }
+    out.push({name,rows,type,auto,manual:!!manual,st,why,cur,prev,diff,pct,dc:dc.size,dp:dp.size,last,gap});
   });
-  return [...m.values()];
+  return out;
 }
 
-/* ---------- filters UI ---------- */
-function label(set,all){
-  if(!set.size) return all;
-  if(set.size===1) return [...set][0];
-  return set.size+" selectate";
-}
-function renderFilters(){
-  const any = S.clients.size||S.products.size;
-  $("fr").innerHTML =
-    `<button class="fb ${S.clients.size?"on":""}" data-a="sheet" data-v="client"><small>Client</small><b>${esc(label(S.clients,"Toți clienții"))}</b></button>`+
-    `<button class="fb ${S.products.size?"on":""}" data-a="sheet" data-v="product"><small>Produs</small><b>${esc(label(S.products,"Toate produsele"))}</b></button>`+
-    (any?`<button class="fb x" data-a="reset">✕</button>`:"");
-  $("chips").innerHTML = PRESETS.map(([k,l])=>`<button class="chip ${S.preset===k?"on":""}" data-a="preset" data-v="${k}">${l}</button>`).join("");
-  $("range").textContent = S.tab==="cal" ? "Calendarul folosește filtrele de client și produs" :
-    (S.tab==="cli"&&S.inact ? "Clienți inactivi: calculat pe tot istoricul" : `Perioada: ${ro(S.from)} – ${ro(S.to)}`);
-  $("tabs").innerHTML = TABS.map(([k,i,l])=>`<button class="${S.tab===k?"on":""}" data-a="tab" data-v="${k}"><span>${i}</span>${l}</button>`).join("");
+const sorters = {
+  in:(a,b)=>b.prev-a.prev,
+  down:(a,b)=>a.diff-b.diff,
+  up:(a,b)=>b.diff-a.diff,
+  ok:(a,b)=>b.cur-a.cur
+};
+
+function chgBlock(c){
+  if(c.st==="in") return `<div class="chg c-in">${kgF(c.prev)}<small>înainte</small></div>`;
+  const sign = c.diff>0?"+":c.diff<0?"−":"";
+  const cls = c.diff>0?"c-up":c.diff<0?"c-down":"";
+  return `<div class="chg ${cls}">${sign}${kgF(Math.abs(c.diff))}<small>${kgF(c.cur)} acum · ${kgF(c.prev)} înainte</small></div>`;
 }
 
-/* ---------- bottom sheet ---------- */
-function openSheet(kind){
-  S.sheet = kind; S.sq = "";
-  if(kind==="client") S.tmp = new Set(S.clients);
-  if(kind==="product") S.tmp = new Set(S.products);
-  const sh = $("sheet");
-  if(kind==="date"){
-    sh.innerHTML = `<div class="sh"><span>Alege perioada</span></div>
-      <div class="dates"><div><label>De la</label><input type="date" id="df" value="${S.from}"></div><div><label>Până la</label><input type="date" id="dt" value="${S.to}"></div></div>
-      <div class="sf"><button class="btn g" data-a="closeSheet">Anulează</button><button class="btn" data-a="applyDate">Aplică</button></div>`;
-  }else{
-    sh.innerHTML = `<div class="sh"><span>${kind==="client"?"Alege clienți":"Alege produse"}</span><span id="cnt" style="color:var(--mut);font-weight:600;font-size:.8rem"></span></div>
-      <input type="search" placeholder="Caută..." oninput="S.sq=this.value;fillOpts()">
-      <div class="opts" id="opts"></div>
-      <div class="sf"><button class="btn g" data-a="clearSheet">Șterge tot</button><button class="btn" data-a="applySheet">Aplică</button></div>`;
-    fillOpts();
+function clientCard(c){
+  const open = S.open.has(c.name);
+  let det = "";
+  if(open){
+    const pm = new Map(); c.rows.slice(0,60).forEach(r=>pm.set(r.produs,(pm.get(r.produs)||0)+r.kg));
+    const prods = [...pm.entries()].sort((a,b)=>b[1]-a[1]).slice(0,4);
+    det = `<div class="det" onclick="event.stopPropagation()">
+      <h4>Ultimele comenzi</h4>${c.rows.slice(0,6).map(r=>`<div class="li"><span>${ro(r.date)} · ${esc(r.produs)}</span><span>${kgF(r.kg)}</span></div>`).join("")}
+      <h4>Produse principale</h4>${prods.map(p=>`<div class="li"><span>${esc(p[0])}</span><span>${kgF(p[1])}</span></div>`).join("")}
+      <button class="btn" data-a="type" data-v="${esc(c.name)}">Schimbă în ${c.type==="B"?"Județ":"București"}</button>
+      ${c.manual?`<button class="btn" data-a="auto" data-v="${esc(c.name)}">Revino la automat</button>`:""}
+    </div>`;
   }
-  sh.classList.add("open"); $("bg").classList.add("open");
+  return `<div class="cl c-${c.st}" data-a="open" data-v="${esc(c.name)}">
+    <div class="top"><div><span class="nm">${esc(c.name)}</span><span class="tag">${c.type==="B"?"București":"Județ"}</span>
+      <div class="why">${esc(c.why||"Ritm normal")}</div>
+      <div class="sub">Ultima comandă: ${ro(c.last)} (${ago(c.gap)}) · ${c.dc} zile cu comandă (înainte: ${c.dp})</div></div>
+    ${chgBlock(c)}</div>${det}</div>`;
 }
-function fillOpts(){
-  const key = S.sheet==="client"?"client":"produs";
-  const names = [...new Set(ALL.map(r=>r[key]).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ro"));
-  const q = S.sq.toLowerCase();
-  const list = names.filter(n=>!q||n.toLowerCase().includes(q));
-  $("opts").innerHTML = list.length ? list.map(n=>`<div class="opt ${S.tmp.has(n)?"on":""}" data-a="opt" data-v="${esc(n)}"><i>${S.tmp.has(n)?"✓":""}</i>${esc(n)}</div>`).join("") : '<div class="empty">Niciun rezultat</div>';
-  $("cnt").textContent = S.tmp.size ? S.tmp.size+" selectate" : "";
-}
-function closeSheet(){ $("sheet").classList.remove("open"); $("bg").classList.remove("open"); S.sheet=null; }
 
-/* ---------- views ---------- */
-function bars(rows){
-  const len = diffDays(S.from,S.to)+1, byMonth = len>62, m = new Map();
-  rows.forEach(r=>{ const k = byMonth?r.date.slice(0,7):r.date; m.set(k,(m.get(k)||0)+r.kg); });
-  const keys = [];
-  if(byMonth){
-    let d = parse(S.from); d = new Date(d.getFullYear(),d.getMonth(),1);
-    while(iso(d)<=S.to && keys.length<60){ keys.push(iso(d).slice(0,7)); d = new Date(d.getFullYear(),d.getMonth()+1,1); }
-  }else{
-    for(let i=0;i<len&&i<63;i++) keys.push(addDays(S.from,i));
+function names(list,n,fn){ return list.slice(0,n).map(fn).join(", "); }
+
+function conclusions(all){
+  const by = k => all.filter(c=>c.st===k);
+  const li = [];
+  const tc = all.reduce((s,c)=>s+c.cur,0), tp = all.reduce((s,c)=>s+c.prev,0);
+  if(tp>0){
+    const p = Math.round((tc-tp)/tp*100);
+    li.push(`<li class="${p<0?"c-down":"c-up"}"><span style="color:var(--text)">Total ultimele ${S.win} zile: <b>${kgF(tc)}</b> față de ${kgF(tp)} înainte (<b>${p>0?"+":""}${p}%</b>).</span></li>`);
   }
-  const vals = keys.map(k=>m.get(k)||0), max = Math.max(...vals,1);
-  const W=340,H=96,n=keys.length,bw=W/n,pw=Math.max(bw*.7,1.5);
-  const svg = vals.map((v,i)=>{
-    const h = v/max*(H-6);
-    return `<rect x="${(i*bw+(bw-pw)/2).toFixed(1)}" y="${(H-h).toFixed(1)}" width="${pw.toFixed(1)}" height="${Math.max(h,v>0?2:0).toFixed(1)}" rx="${Math.min(pw/2,4).toFixed(1)}" fill="${v>0?"#007aff":"rgba(15,23,42,.08)"}"/>`;
-  }).join("");
-  const bi = vals.indexOf(Math.max(...vals));
-  const best = vals[bi]>0 ? `Cel mai bun ${byMonth?"lună":"zi"}: ${byMonth?MONTHS[+keys[bi].slice(5)-1]+" "+keys[bi].slice(0,4):ro(keys[bi])} · ${kgF(vals[bi])}` : "";
-  const fl = byMonth ? keys[0] : roS(keys[0]), ll = byMonth ? keys[n-1] : roS(keys[n-1]);
-  return `<svg viewBox="0 0 ${W} ${H+16}" width="100%" role="img" aria-label="Cantitate pe perioadă">${svg}
-    <text x="0" y="${H+13}" font-size="9" fill="#64748b">${fl}</text><text x="${W}" y="${H+13}" font-size="9" fill="#64748b" text-anchor="end">${ll}</text></svg>
-    <div class="rs" style="margin-top:4px">${best}</div>`;
-}
-
-function barRow(name,sub,val,pct,act,cls){
-  return `<div class="row ${cls||""}" data-a="${act}" data-v="${esc(name)}"><div class="rt"><div><div class="rn">${esc(name)}</div><div class="rs">${sub}</div></div><div class="rv">${val}</div></div><div class="bar"><i style="width:${Math.max(pct,2).toFixed(0)}%"></i></div></div>`;
-}
-
-function topList(title,rows,key,act,n){
-  const g = group(rows,key).sort((a,b)=>b.kg-a.kg), tot = sum(rows), max = g.length?g[0].kg:1;
-  if(!g.length) return "";
-  return `<div class="card"><div class="h">${title}<span>${g.length} în total</span></div>` +
-    g.slice(0,n).map(x=>barRow(x.name,`${(x.kg/tot*100).toFixed(0)}% din total · ${x.days.size} zile`,kgF(x.kg),x.kg/max*100,act)).join("") + `</div>`;
-}
-
-function viewSumar(){
-  const rows = rowsNow();
-  if(!rows.length) return `<div class="card"><div class="empty">Nicio cumpărare pentru filtrele alese.<br>Schimbă perioada sau resetează filtrele.</div></div>`;
-  const len = diffDays(S.from,S.to)+1, pf = addDays(S.from,-len), pt = addDays(S.from,-1);
-  const prev = sum(ALL.filter(r=>match(r)&&r.date>=pf&&r.date<=pt)), cur = sum(rows);
-  let delta = '<span class="delta flat">fără perioadă anterioară pentru comparație</span>';
-  if(prev>0){
-    const p = (cur-prev)/prev*100;
-    delta = `<span class="delta ${p>0.5?"up":p<-0.5?"down":"flat"}">${p>0?"▲":p<0?"▼":"■"} ${Math.abs(p).toFixed(0)}% față de perioada anterioară (${kgF(prev)})</span>`;
-  }
-  const days = new Set(rows.map(r=>r.date)).size;
-  const dayMax = Object.entries(rows.reduce((o,r)=>(o[r.date]=(o[r.date]||0)+r.kg,o),{})).sort((a,b)=>b[1]-a[1])[0];
-  return `<div class="card hero"><div class="lb">Total cumpărat</div><div class="big">${numF(cur)}<small>kg</small></div>${delta}</div>
-  <div class="kpis">
-    <div class="kpi"><div class="lb">Clienți activi</div><div class="v">${new Set(rows.map(r=>r.client)).size}</div></div>
-    <div class="kpi"><div class="lb">Produse diferite</div><div class="v">${new Set(rows.map(r=>r.produs)).size}</div></div>
-    <div class="kpi"><div class="lb">Zile cu cumpărări</div><div class="v">${days} din ${len}</div></div>
-    <div class="kpi"><div class="lb">Medie pe zi activă</div><div class="v">${kgF(cur/days)}</div></div>
-  </div>
-  <div class="card"><div class="h">Evoluție<span>${len>62?"pe luni":"pe zile"}</span></div>${bars(rows)}</div>
-  ${topList("Top clienți",rows,"client","drillC",5)}
-  ${topList("Top produse",rows,"produs","drillP",5)}`;
-}
-
-function viewCal(){
-  const recs = ALL.filter(match), ym = `${S.cy}-${pad(S.cm+1)}`, tot = {}; let mk = 0;
-  recs.forEach(r=>{ if(r.date.startsWith(ym)){ tot[r.date]=(tot[r.date]||0)+r.kg; mk+=r.kg; } });
-  const max = Math.max(...Object.values(tot),1), nd = Object.keys(tot).length;
-  let sw = new Date(S.cy,S.cm,1).getDay()-1; if(sw<0) sw=6;
-  const total = new Date(S.cy,S.cm+1,0).getDate(); let h = "";
-  for(let i=0;i<sw;i++) h += '<div class="day e"></div>';
-  for(let d=1;d<=total;d++){
-    const ds = `${ym}-${pad(d)}`, kg = tot[ds]||0;
-    const bg = kg ? `background:rgba(0,122,255,${(.1+.4*kg/max).toFixed(2)})` : "";
-    h += `<div class="day ${ds===today()?"t":""} ${S.day===ds?"s":""}" style="${bg}" data-a="day" data-v="${ds}"><div class="dn">${d}</div>${kg?`<div class="dk">${Number(kg.toFixed(1))}</div>`:""}</div>`;
-  }
-  let det = '<div class="empty">Apasă pe o zi colorată pentru detalii.</div>', dt = "Detalii zi";
-  if(S.day){
-    const dr = recs.filter(r=>r.date===S.day); dt = `Cumpărări pe ${ro(S.day)}`;
-    det = dr.length ? dr.map(r=>`<div class="li"><div><b>${esc(r.produs)}</b><div class="rs">${esc(r.client)}</div></div><div class="pill">${kgF(r.kg)}</div></div>`).join("") : '<div class="empty">Nicio cumpărare în această zi.</div>';
-  }
-  return `<div class="card"><div class="cal-h"><div><b>${MONTHS[S.cm]} ${S.cy}</b><div class="rs">${kgF(mk)} · ${nd} zile cu cumpărări</div></div><div><button data-a="cal" data-v="-1">‹</button><button data-a="cal" data-v="1">›</button></div></div>
-  <div class="g7">${["Lu","Ma","Mi","Jo","Vi","Sâ","Du"].map(x=>`<div class="wd">${x}</div>`).join("")}${h}</div></div>
-  <div class="card"><div class="h">${dt}</div>${det}</div>`;
-}
-
-function viewCli(){
-  const seg = `<div class="tools"><div class="seg"><button class="${!S.inact?"on":""}" data-a="inact" data-v="0">Clasament</button><button class="${S.inact?"on":""}" data-a="inact" data-v="1">Inactivi</button></div></div>`;
-  if(S.inact){
-    const t = today(), g = group(ALL.filter(match),"client").filter(x=>diffDays(x.last,t)>=S.thr).sort((a,b)=>a.last<b.last?-1:1);
-    const max = Math.max(...g.map(x=>diffDays(x.last,t)),1);
-    return `<div class="card">${seg}<div class="tools"><select onchange="S.thr=+this.value;render()">${[14,30,60,90].map(v=>`<option value="${v}" ${S.thr===v?"selected":""}>Fără cumpărări de ${v}+ zile</option>`).join("")}</select></div>
-    <div class="h">Clienți de recontactat<span>${g.length}</span></div>` +
-    (g.length ? g.map(x=>{const d=diffDays(x.last,t);return barRow(x.name,`Ultima cumpărare: ${ro(x.last)} · acum ${d} zile`,kgF(x.kg)+" total",d/max*100,"drillC","warn");}).join("") : '<div class="empty">Niciun client inactiv. 👍</div>') + `</div>`;
-  }
-  const rows = rowsNow(), g = group(rows,"client"), tot = sum(rows), t = today();
-  const sorters = {kg:(a,b)=>b.kg-a.kg, rec:(a,b)=>b.last.localeCompare(a.last), freq:(a,b)=>b.days.size-a.days.size, name:(a,b)=>a.name.localeCompare(b.name,"ro")};
-  g.sort(sorters[S.sortC]);
-  const max = Math.max(...g.map(x=>x.kg),1);
-  return `<div class="card">${seg}<div class="tools"><select onchange="S.sortC=this.value;render()">
-    ${[["kg","Sortare: cantitate"],["rec","Sortare: cele mai recente"],["freq","Sortare: frecvență"],["name","Sortare: nume A-Z"]].map(([v,l])=>`<option value="${v}" ${S.sortC===v?"selected":""}>${l}</option>`).join("")}</select></div>
-    <div class="h">Clienți<span>${g.length} · ${kgF(tot)}</span></div>` +
-    (g.length ? g.map(x=>barRow(x.name,`${(x.kg/tot*100).toFixed(0)}% · ${x.days.size} zile · ${x.other.size} produse · ultima ${roS(x.last)} (acum ${diffDays(x.last,t)} z)`,kgF(x.kg),x.kg/max*100,"drillC")).join("") : '<div class="empty">Niciun client pentru filtrele alese.</div>') + `</div>`;
-}
-
-function viewProd(){
-  const rows = rowsNow(), g = group(rows,"produs").sort((a,b)=>b.kg-a.kg), tot = sum(rows), max = g.length?g[0].kg:1;
-  return `<div class="card"><div class="h">Produse<span>${g.length} · ${kgF(tot)}</span></div>` +
-    (g.length ? g.map(x=>barRow(x.name,`${(x.kg/tot*100).toFixed(0)}% · ${x.other.size} clienți · ${x.days.size} zile · ultima ${roS(x.last)}`,kgF(x.kg),x.kg/max*100,"drillP")).join("") : '<div class="empty">Niciun produs pentru filtrele alese.</div>') + `</div>`;
-}
-
-function viewList(){
-  return `<div class="card"><input type="search" id="q" placeholder="Caută în listă (client sau produs)..." value="${esc(S.q)}" oninput="S.q=this.value;S.lim=80;fillList()">
-  <div class="tools" style="margin:10px 0 0"><button class="btn g" data-a="csv">⬇ Descarcă CSV</button></div><div id="listRows"></div></div>`;
-}
-function fillList(){
-  const q = S.q.toLowerCase();
-  const rows = rowsNow().filter(r=>!q||r.client.toLowerCase().includes(q)||r.produs.toLowerCase().includes(q));
-  if(!rows.length){ $("listRows").innerHTML = '<div class="empty">Nicio înregistrare.</div>'; return; }
-  const shown = rows.slice(0,S.lim); let last = "", h = "";
-  const dayTot = {}; rows.forEach(r=>dayTot[r.date]=(dayTot[r.date]||0)+r.kg);
-  shown.forEach(r=>{
-    if(r.date!==last){ h += `<div class="dgrp"><span>${ro(r.date)}</span><span>${kgF(dayTot[r.date])}</span></div>`; last = r.date; }
-    h += `<div class="li"><div><b>${esc(r.produs)}</b><div class="rs">${esc(r.client)}</div></div><div class="pill">${kgF(r.kg)}</div></div>`;
-  });
-  if(rows.length>S.lim) h += `<div style="text-align:center;margin-top:12px"><button class="btn g" data-a="more">Arată mai multe (${rows.length-S.lim})</button></div>`;
-  $("listRows").innerHTML = `<div class="rs" style="margin:10px 0 0">${numF(rows.length)} rânduri · ${kgF(sum(rows))}</div>` + h;
+  const i = by("in");
+  if(i.length) li.push(`<li class="c-in"><span style="color:var(--text)"><b>${i.length} clienți inactivi</b> (București: ${i.filter(c=>c.type==="B").length}, Județ: ${i.filter(c=>c.type==="J").length}) — aduceau ${kgF(i.reduce((s,c)=>s+c.prev,0))} în perioada anterioară. Cei mai mari: ${names(i.sort(sorters.in),3,c=>`${esc(c.name)} (${kgF(c.prev)})`)}.</span></li>`);
+  const d = by("down").sort(sorters.down), loss = d.filter(c=>c.diff<0);
+  if(d.length) li.push(`<li class="c-down"><span style="color:var(--text)"><b>${d.length} clienți slăbiți</b>${loss.length?`, pierdere ${kgF(-loss.reduce((s,c)=>s+c.diff,0))}. Cei mai afectați: ${names(loss,3,c=>`${esc(c.name)} (−${kgF(-c.diff)})`)}`:""}.</span></li>`);
+  const u = by("up").sort(sorters.up);
+  if(u.length) li.push(`<li class="c-up"><span style="color:var(--text)"><b>${u.length} clienți întăriți</b>, câștig ${kgF(u.reduce((s,c)=>s+Math.max(c.diff,0),0))}. Cei mai buni: ${names(u,3,c=>`${esc(c.name)} (+${kgF(c.diff)})`)}.</span></li>`);
+  return `<div class="card"><div class="h">Concluzii</div><ul class="concl">${li.join("")}</ul></div>`;
 }
 
 function render(){
-  renderFilters();
-  const v = {sumar:viewSumar,cal:viewCal,cli:viewCli,prod:viewProd,list:viewList}[S.tab];
-  $("view").innerHTML = v();
-  if(S.tab==="list") fillList();
+  $("segT").innerHTML = [["all","Toți"],["B","București"],["J","Județ"]].map(([k,l])=>`<button class="${S.type===k?"on":""}" data-a="type2" data-v="${k}">${l}</button>`).join("");
+  let all = analyze();
+  if(S.type!=="all") all = all.filter(c=>c.type===S.type);
+  const cnt = {}; ORDER.forEach(k=>cnt[k]=all.filter(c=>c.st===k));
+  let h = `<div class="tiles">` + ORDER.map(k=>{
+    const l = cnt[k], kg = l.reduce((s,c)=>s+c.cur,0);
+    return `<button class="tile c-${k} ${S.st===k?"on":""}" data-a="st" data-v="${k}"><div class="n">${l.length}</div><div class="l">${ST[k].t}</div><div class="s">${kgF(kg)} în ${S.win} zile</div></button>`;
+  }).join("") + `</div>`;
+  if(!all.length){ $("view").innerHTML = h+'<div class="card"><div class="empty">Niciun client.</div></div>'; return; }
+  h += conclusions(all);
+  const q = S.q.trim().toLowerCase();
+  ORDER.forEach(k=>{
+    if(S.st && S.st!==k) return;
+    let l = cnt[k].slice().sort(sorters[k]);
+    if(q) l = l.filter(c=>c.name.toLowerCase().includes(q));
+    if(!l.length) return;
+    h += `<div class="gh c-${k}"><b>${ST[k].t}</b><span>${l.length} clienți</span></div><div class="gd">${ST[k].d}</div>` + l.map(clientCard).join("");
+  });
+  $("view").innerHTML = h;
 }
 
-function csv(){
-  const q = (s)=>`"${String(s).replace(/"/g,'""')}"`;
-  const lines = ["Data;Client;Produs;Kg"].concat(rowsNow().map(r=>[r.date,q(r.client),q(r.produs),String(r.kg).replace(".",",")].join(";")));
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(new Blob(["\ufeff"+lines.join("\n")],{type:"text/csv;charset=utf-8"}));
-  a.download = `cumparari_${S.from}_${S.to}.csv`; a.click();
-}
-
-/* ---------- actions ---------- */
 document.addEventListener("click",e=>{
   const el = e.target.closest("[data-a]"); if(!el) return;
   const v = el.dataset.v;
   switch(el.dataset.a){
     case "reload": loadData(); break;
-    case "tab": S.tab=v; render(); window.scrollTo({top:0}); break;
-    case "preset": if(v==="custom"){ openSheet("date"); } else { applyPreset(v); S.lim=80; render(); } break;
-    case "applyDate": { const f=$("df").value, t=$("dt").value; if(f&&t){ S.from=f<=t?f:t; S.to=f<=t?t:f; S.preset="custom"; } closeSheet(); render(); break; }
-    case "sheet": openSheet(v); break;
-    case "opt": S.tmp.has(v)?S.tmp.delete(v):S.tmp.add(v); fillOpts(); break;
-    case "clearSheet": S.tmp.clear(); fillOpts(); break;
-    case "applySheet": if(S.sheet==="client") S.clients=new Set(S.tmp); else S.products=new Set(S.tmp); closeSheet(); S.lim=80; render(); break;
-    case "closeSheet": closeSheet(); break;
-    case "reset": S.clients.clear(); S.products.clear(); render(); break;
-    case "drillC": S.clients=new Set([v]); S.tab="sumar"; render(); window.scrollTo({top:0}); break;
-    case "drillP": S.products=new Set([v]); S.tab="sumar"; render(); window.scrollTo({top:0}); break;
-    case "day": S.day=v; render(); break;
-    case "cal": S.cm+=+v; if(S.cm<0){S.cm=11;S.cy--;} if(S.cm>11){S.cm=0;S.cy++;} S.day=null; render(); break;
-    case "inact": S.inact=v==="1"; render(); break;
-    case "more": S.lim+=80; fillList(); break;
-    case "csv": csv(); break;
+    case "type2": S.type=v; render(); break;
+    case "st": S.st = S.st===v?null:v; render(); break;
+    case "open": S.open.has(v)?S.open.delete(v):S.open.add(v); render(); break;
+    case "type": { const rows=CL.get(v); const cur=TYPES[v]||autoType(rows); TYPES[v]=cur==="B"?"J":"B"; save(); render(); break; }
+    case "auto": delete TYPES[v]; save(); render(); break;
   }
 });
+function save(){ try{ localStorage.setItem("ayt_city",JSON.stringify(TYPES)); }catch(e){} }
 
 loadData();
 </script>
