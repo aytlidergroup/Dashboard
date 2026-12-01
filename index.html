@@ -56,6 +56,20 @@ input[type=search]{flex:1;min-width:140px}
 .det h4{font-size:.74rem;color:var(--mut);margin:8px 0 2px;text-transform:uppercase;letter-spacing:.04em}
 .btn{border:none;background:rgba(0,122,255,.12);color:var(--blue);font-weight:700;font-size:.8rem;padding:9px 13px;border-radius:12px;cursor:pointer;margin-top:8px}
 .empty{text-align:center;color:var(--mut);font-size:.88rem;padding:26px 8px}
+.grid{display:block}
+@media (min-width:860px){
+  body{padding-left:28px;padding-right:28px}
+  .app{max-width:1120px}
+  .tiles{grid-template-columns:repeat(4,1fr);gap:14px}
+  .tile{padding:16px 18px}.tile .n{font-size:2.4rem}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+  .grid .cl{margin-bottom:0}
+  .tools{max-width:640px}
+  .cl:hover{box-shadow:0 8px 22px -10px rgba(15,23,42,.35)}
+  .tile:hover{transform:translateY(-1px)}
+  .concl li{font-size:.94rem}
+}
+@media (min-width:1280px){.grid{grid-template-columns:1fr 1fr 1fr}.app{max-width:1280px}}
 </style>
 </head>
 <body>
@@ -77,7 +91,7 @@ input[type=search]{flex:1;min-width:140px}
 </div>
 
 <script>
-const API_URL = "https://script.google.com/macros/s/AKfycbykLNC55BxycrlCkdcVQ4QbXLxj53jJPs1QwHp_Z1yIHrKUpTm6gMwIap0_HMD6qKpy/exec";
+const API_URL = "https://script.google.com/macros/s/AKfycbzzbVrMM42JtTD_rhxYmg2juPurePhDSlCP2GdLUg62QoQLINNigk7kIN91OUWSETyz/exec";
 
 /* ===== Reguli (poți schimba aici) ===== */
 const CFG = {
@@ -241,7 +255,7 @@ function render(){
     let l = cnt[k].slice().sort(sorters[k]);
     if(q) l = l.filter(c=>c.name.toLowerCase().includes(q));
     if(!l.length) return;
-    h += `<div class="gh c-${k}"><b>${ST[k].t}</b><span>${l.length} clienți</span></div><div class="gd">${ST[k].d}</div>` + l.map(clientCard).join("");
+    h += `<div class="gh c-${k}"><b>${ST[k].t}</b><span>${l.length} clienți</span></div><div class="gd">${ST[k].d}</div><div class="grid">` + l.map(clientCard).join("") + `</div>`;
   });
   $("view").innerHTML = h;
 }
